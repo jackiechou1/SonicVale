@@ -3,7 +3,7 @@ $:
   vscode:
     - docker:
         # 用 PyTorch 官方 GPU 镜像作为开发环境
-        image: docker.cnb.cool/fangwaii/index-tts-2
+        image: 
 
       runner:
         # 指定需要 GPU 的 runner
