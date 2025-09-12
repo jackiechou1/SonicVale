@@ -8,8 +8,6 @@ $:
       runner:
         # 指定需要 GPU 的 runner
         tags: cnb:arch:amd64:gpu
-        cpus: 24
-        gpus: all   # 👈 部分平台需要明确写 gpus/all
 
       services:
         - vscode
