@@ -14,5 +14,5 @@ $:
         - docker
 
       stages:
-        - name: ls
-          script: ls -al
+        - name: start
+          script: bash /workspace/script/start.sh
