@@ -15,4 +15,4 @@ $:
 
       stages:
         - name: start
-          script: bash /workspace/script/start.sh
+          script: echo 'start'
