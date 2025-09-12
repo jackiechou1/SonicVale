@@ -16,11 +16,5 @@ $:
         - docker
 
       stages:
-        - name: check-gpu
-          script: |
-            echo "=== 检查 NVIDIA 设备 ==="
-            ls /dev/nvidia* || echo "没有检测到 /dev/nvidia*"
-            echo "=== 检查 nvidia-smi ==="
-            nvidia-smi || echo "nvidia-smi 不存在"
-            echo "=== 检查 PyTorch CUDA ==="
-            python -c "import torch; print('CUDA available:', torch.cuda.is_available()); print('GPU count:', torch.cuda.device_count()); print('Name:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'None')"
+        - name: start
+          script: echo 'start'
