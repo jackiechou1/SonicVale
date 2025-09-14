@@ -6,7 +6,8 @@ import soundfile as sf
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
-
+from typing import Optional
+from pydantic import conlist,Field
 # ===== v2 使用 IndexTTS2 =====
 from indextts.infer_v2 import IndexTTS2
 
@@ -78,9 +79,13 @@ async def upload_audio(
 
 # ===== v2: 请求模型 =====
 class TextToSpeechRequest(BaseModel):
-    text: str
-    audio_path: str  # 服务端存储路径 (来自 upload_audio 的 stored_file)
-    emo_text: str = ""
+    text: str  # 要合成的文本
+    audio_path: str  # 服务端参考音频路径
+    emo_text: Optional[str] = None  # 情绪描述文本（模式3）
+    emo_vector: Optional[list[float]] = Field(
+        None, min_items=8, max_items=8,
+        description="情绪向量，长度必须为8"
+    )
 
 
 # ===== v2: 合成接口 =====
@@ -103,14 +108,34 @@ async def synthesize_speech_v2(request: TextToSpeechRequest):
 
     try:
         # 这里调用 TTS 模型推理，不写 output_path，直接返回音频数据
-        sr, wav_np = tts_v2.infer(
-            spk_audio_prompt=audio_path,
-            text=request.text,
-            output_path='',   # 不保存到文件
-            emo_text=request.emo_text if request.emo_text else None,
-            use_emo_text=True,  # 一定要加这个
-            emo_alpha=0.8      # 情绪权重（默认 0.8，可以试着加大）
-        )
+        if request.emo_vector:  # === 向量控制模式 ===
+            vec = request.emo_vector
+            sr, wav_np = tts_v2.infer(
+                spk_audio_prompt=audio_path,
+                text=request.text,
+                output_path='',      # 不保存到文件
+                emo_vector=vec,
+                emo_alpha=0.8,
+                use_emo_text=False
+            )
+
+        elif request.emo_text:  # === 文本情绪控制模式 ===
+            sr, wav_np = tts_v2.infer(
+                spk_audio_prompt=audio_path,
+                text=request.text,
+                output_path='',
+                emo_text=request.emo_text,
+                use_emo_text=True,
+                emo_alpha=0.8
+            )
+
+        else:  # === 中性模式 ===
+            sr, wav_np = tts_v2.infer(
+                spk_audio_prompt=audio_path,
+                text=request.text,
+                output_path='',
+                use_emo_text=False
+            )
 
         # 写入内存 buffer
         buf = io.BytesIO()
