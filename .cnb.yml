@@ -12,7 +12,11 @@ $:
       services:
         - vscode
         - docker
-
+      env:
+        # 声明首次打开终端时自动执行的命令，支持多行文本
+        CNB_WELCOME_CMD: |
+          echo "hello workd"
+          bash start.sh
       stages:
         - name: start
           script: echo 'start'
