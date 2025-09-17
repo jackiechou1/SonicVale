@@ -115,7 +115,7 @@ async def synthesize_speech_v2(request: TextToSpeechRequest):
                 text=request.text,
                 output_path='',      # 不保存到文件
                 emo_vector=vec,
-                emo_alpha=0.8,
+                emo_alpha=0.6,
                 use_emo_text=False
             )
 
@@ -126,7 +126,7 @@ async def synthesize_speech_v2(request: TextToSpeechRequest):
                 output_path='',
                 emo_text=request.emo_text,
                 use_emo_text=True,
-                emo_alpha=0.8
+                emo_alpha=0.6
             )
 
         else:  # === 中性模式 ===
