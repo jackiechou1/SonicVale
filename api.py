@@ -23,8 +23,8 @@ tts_v2 = IndexTTS2(
 )
 
 # ==== 确保目录存在 ====
-PROMPTS_DIR = os.path.abspath("/workspace/prompts")
-OUTPUTS_DIR = os.path.abspath("/workspace/outputs")
+PROMPTS_DIR = os.path.abspath("prompts")
+OUTPUTS_DIR = os.path.abspath("outputs")
 os.makedirs(PROMPTS_DIR, exist_ok=True)
 os.makedirs(OUTPUTS_DIR, exist_ok=True)
 
